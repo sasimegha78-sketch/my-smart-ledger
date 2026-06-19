@@ -4,15 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>My Smart Ledger</title>
-    <meta name="description" content="My Smart Ledger — built on Replit. Update this description to reflect the app." />
+    <meta name="description" content="My Smart Ledger — your personal digital passbook. Track income, expenses, investments and more." />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#10b981" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Smart Ledger" />
     <meta property="og:title" content="My Smart Ledger" />
-    <meta property="og:description" content="My Smart Ledger — built on Replit. Update this description to reflect the app." />
+    <meta property="og:description" content="Your personal digital passbook — track income and expenses securely." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="My Smart Ledger" />
-    <meta name="twitter:description" content="My Smart Ledger — built on Replit. Update this description to reflect the app." />
+    <meta name="twitter:description" content="Your personal digital passbook — track income and expenses securely." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,5 +25,12 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>

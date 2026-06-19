@@ -1,0 +1,20 @@
+{
+  "name": "My Smart Ledger",
+  "short_name": "SmartLedger",
+  "description": "Your personal digital passbook — track income and expenses securely.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance", "productivity"],
+  "screenshots": []
+}

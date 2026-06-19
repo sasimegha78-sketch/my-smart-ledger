@@ -1,6 +1,6 @@
 # My Smart Ledger
 
-A modern personal transaction manager — a digital passbook where users can securely track income and expenses, view analytics, and export their data.
+A modern personal finance app — a full-featured digital passbook with dark mode, AI insights, investments, EMI tracking, PIN lock, PWA support, and multi-currency.
 
 ## Run & Operate
 

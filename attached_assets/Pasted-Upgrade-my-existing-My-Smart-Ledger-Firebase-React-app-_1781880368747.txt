@@ -1,0 +1,53 @@
+Upgrade my existing “My Smart Ledger” Firebase React app with the following features. Do not break existing login, dashboard, add transaction, and Firestore structure.
+
+Add these Phase 2 features:
+1. Receipt image upload for each transaction.
+2. Custom categories: user can create, edit, delete categories.
+3. Search and advanced filters by date, type, category, payment mode, amount range.
+4. Dark mode toggle.
+5. Monthly and yearly reports.
+6. Charts and analytics for income, expenses, category-wise spending.
+7. Export transactions to Excel/CSV and PDF.
+8. Recurring transactions: daily, weekly, monthly, yearly.
+
+Add advanced features:
+1. AI-powered spending analysis page.
+   - For now create rule-based insights without external API.
+   - Show overspending alerts, top category, monthly comparison, saving suggestions.
+2. OCR receipt scanning.
+   - Add receipt image upload UI.
+   - Prepare OCR integration placeholder using Tesseract.js or future AI OCR.
+3. Progressive Web App.
+   - Add manifest, service worker, installable app support.
+   - App name: My Smart Ledger.
+4. Google Drive backup placeholder.
+   - Add backup/restore page UI.
+   - For now support export/import JSON.
+5. PIN lock.
+   - User can create 4-digit PIN.
+   - Ask PIN when opening app after logout/session lock.
+6. Net worth tracking.
+   - Add assets and liabilities section.
+7. Investments and fixed deposits tracking.
+8. Multi-currency support with base currency INR.
+
+Add premium features:
+1. Beautiful dashboard charts.
+2. Passbook view with running balance.
+3. Notifications/reminders UI.
+4. EMI and subscription tracking.
+5. Family/shared accounts structure.
+6. Income vs expense trends.
+7. Attach bills and invoices to transactions.
+
+Technical requirements:
+- Use React + TypeScript + Vite.
+- Use Firebase Auth and Firestore.
+- Use Firebase Storage for receipt/bill uploads if configured.
+- Maintain per-user security using userId.
+- Mobile responsive UI.
+- Clean modern finance app design.
+- Add loading states, empty states, and error handling.
+- Keep Firestore paths under users/{userId}/...
+- Do not expose Firebase keys except through Vite environment variables.
+- Update Firestore rules if new collections are added.
