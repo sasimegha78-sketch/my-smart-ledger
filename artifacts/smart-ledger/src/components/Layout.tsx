@@ -6,7 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { usePin } from "@/context/PinContext";
 import {
-  LayoutDashboard, List, BarChart3, BookOpen, LogOut, Menu, X,
+  LayoutDashboard, List, BarChart3, LogOut, Menu, X,
   Plus, Sparkles, Landmark, TrendingUp, CreditCard, Settings,
   Sun, Moon, Lock,
 } from "lucide-react";
@@ -76,9 +76,7 @@ export default function Layout({ children, onAddTransaction }: LayoutProps) {
   const SidebarContent = () => (
     <>
       <div className="flex items-center gap-3 px-6 py-5 border-b border-border">
-        <div className="p-1.5 bg-emerald-500 rounded-lg shrink-0">
-          <BookOpen className="w-5 h-5 text-white" />
-        </div>
+        <img src="/logo.png" alt="My Smart Ledger" className="w-9 h-9 rounded-xl shrink-0 object-contain" />
         <div>
           <div className="font-bold text-foreground text-sm leading-tight">My Smart Ledger</div>
           <div className="text-xs text-muted-foreground">Digital Passbook</div>
@@ -139,9 +137,7 @@ export default function Layout({ children, onAddTransaction }: LayoutProps) {
       {/* Mobile header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-30 bg-card border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="p-1 bg-emerald-500 rounded-lg">
-            <BookOpen className="w-4 h-4 text-white" />
-          </div>
+          <img src="/logo.png" alt="My Smart Ledger" className="w-7 h-7 rounded-lg object-contain shrink-0" />
           <span className="font-bold text-foreground text-sm">My Smart Ledger</span>
         </div>
         <div className="flex items-center gap-1">

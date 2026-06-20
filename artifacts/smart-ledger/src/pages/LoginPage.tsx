@@ -21,7 +21,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  BookOpen, TrendingUp, Shield, ArrowRight,
+  TrendingUp, Shield, ArrowRight,
   Eye, EyeOff, Mail, Sparkles, PiggyBank,
 } from "lucide-react";
 
@@ -152,9 +152,7 @@ export default function LoginPage() {
           <div className="absolute bottom-10 -left-16 w-56 h-56 bg-blue-500/10 rounded-full blur-3xl" />
 
           <div className="relative flex items-center gap-3">
-            <div className="p-2 bg-emerald-500 rounded-xl shadow-lg shadow-emerald-500/30">
-              <BookOpen className="w-6 h-6 text-white" />
-            </div>
+            <img src="/logo.png" alt="My Smart Ledger" className="w-10 h-10 rounded-xl object-contain shrink-0" />
             <span className="text-xl font-bold tracking-tight">My Smart Ledger</span>
           </div>
 
@@ -201,9 +199,7 @@ export default function LoginPage() {
             <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 p-8">
               {/* Mobile logo */}
               <div className="flex lg:hidden items-center gap-2 mb-6">
-                <div className="p-1.5 bg-emerald-500 rounded-lg">
-                  <BookOpen className="w-4 h-4 text-white" />
-                </div>
+                <img src="/logo.png" alt="My Smart Ledger" className="w-8 h-8 rounded-lg object-contain shrink-0" />
                 <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">My Smart Ledger</span>
               </div>
 
