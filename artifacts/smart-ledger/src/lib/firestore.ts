@@ -20,6 +20,13 @@ export async function updateUserProfile(userId: string, data: Partial<UserProfil
   await updateDoc(doc(db, "users", userId), data as Record<string, unknown>);
 }
 
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function removeUndefined(obj: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([, value]) => value !== undefined)
+  );
+}
+
 // ── Transactions ─────────────────────────────────────────────────────────────
 export async function getTransactions(userId: string): Promise<Transaction[]> {
   const q = query(collection(db, "users", userId, "transactions"), orderBy("date", "desc"));
@@ -27,12 +34,32 @@ export async function getTransactions(userId: string): Promise<Transaction[]> {
   return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Transaction));
 }
 export async function addTransaction(userId: string, input: TransactionInput): Promise<Transaction> {
-  const data = { ...input, userId, createdAt: new Date().toISOString() };
-  const ref = await addDoc(collection(db, "users", userId, "transactions"), data);
+  const data = {
+    date: input.date,
+    type: input.type,
+    category: input.category,
+    amount: input.amount,
+    paymentMode: input.paymentMode,
+    description: input.description || "",
+    currency: input.currency || "INR",
+    receiptUrl: input.receiptUrl || null,
+    isRecurring: input.isRecurring ?? false,
+    recurringFrequency: input.recurringFrequency || null,
+    tags: input.tags || null,
+    userId,
+    createdAt: new Date().toISOString(),
+  };
+  const ref = await addDoc(
+    collection(db, "users", userId, "transactions"),
+    removeUndefined(data as Record<string, unknown>)
+  );
   return { id: ref.id, ...data } as Transaction;
 }
 export async function updateTransaction(userId: string, txId: string, input: Partial<TransactionInput>) {
-  await updateDoc(doc(db, "users", userId, "transactions", txId), input as Record<string, unknown>);
+  await updateDoc(
+    doc(db, "users", userId, "transactions", txId),
+    removeUndefined(input as Record<string, unknown>)
+  );
 }
 export async function deleteTransaction(userId: string, txId: string) {
   await deleteDoc(doc(db, "users", userId, "transactions", txId));
