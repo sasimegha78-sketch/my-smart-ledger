@@ -18,6 +18,7 @@ import InvestmentsPage from "@/pages/InvestmentsPage";
 import EMIPage from "@/pages/EMIPage";
 import SettingsPage from "@/pages/SettingsPage";
 import TransactionForm from "@/components/TransactionForm";
+import DocumentsPage from "@/pages/DocumentsPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
@@ -49,6 +50,7 @@ function AppRoutes() {
           <Route path="/networth" component={NetWorthPage} />
           <Route path="/investments" component={InvestmentsPage} />
           <Route path="/emis" component={EMIPage} />
+          <Route path="/documents" component={DocumentsPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route>
             <div className="flex items-center justify-center h-full">

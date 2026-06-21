@@ -20,10 +20,10 @@ export interface Transaction {
   createdAt: string;
   userId: string;
   currency?: string;
-  receiptUrl?: string;
+  receiptUrl?: string | null;
   isRecurring?: boolean;
-  recurringFrequency?: RecurringFrequency;
-  tags?: string[];
+  recurringFrequency?: RecurringFrequency | null;
+  tags?: string[] | null;
 }
 
 export interface TransactionInput {
@@ -34,10 +34,10 @@ export interface TransactionInput {
   paymentMode: PaymentMode;
   description: string;
   currency?: string;
-  receiptUrl?: string;
+  receiptUrl?: string | null;
   isRecurring?: boolean;
-  recurringFrequency?: RecurringFrequency;
-  tags?: string[];
+  recurringFrequency?: RecurringFrequency | null;
+  tags?: string[] | null;
 }
 
 export interface CustomCategory {
@@ -135,6 +135,29 @@ export const CURRENCIES = [
   { code: "JPY", symbol: "¥", name: "Japanese Yen" },
   { code: "SGD", symbol: "S$", name: "Singapore Dollar" },
   { code: "AED", symbol: "د.إ", name: "UAE Dirham" },
+];
+
+export type VaultDocumentCategory = "Aadhaar" | "PAN" | "Education" | "Bank" | "Bills" | "Receipts" | "Other";
+export type VaultDocumentFileType = "PDF" | "Image" | "Other";
+
+export interface VaultDocument {
+  id: string;
+  name: string;
+  category: VaultDocumentCategory;
+  type: VaultDocumentFileType;
+  fileUrl: string;
+  storagePath: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+  notes: string;
+  uploadedAt: string;
+  updatedAt: string;
+  userId: string;
+}
+
+export const VAULT_CATEGORIES: VaultDocumentCategory[] = [
+  "Aadhaar", "PAN", "Education", "Bank", "Bills", "Receipts", "Other",
 ];
 
 export const getCategoryLabel = (cat: Category): string => {

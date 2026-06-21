@@ -68,17 +68,18 @@ export default function LoginPage() {
     setLoading(true);
     try {
       if (mode === "signup") {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
         await createUserProfile(cred.user.uid, {
           name,
-          email,
+          email: email.trim(),
           createdAt: new Date().toISOString(),
         });
       } else {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, email.trim(), password);
       }
     } catch (err: unknown) {
       const code = (err as { code?: string }).code ?? "";
+      console.error(code, (err as { message?: string }).message);
       toast({
         title: mode === "login" ? "Sign-in failed" : "Sign-up failed",
         description: getFirebaseError(code),

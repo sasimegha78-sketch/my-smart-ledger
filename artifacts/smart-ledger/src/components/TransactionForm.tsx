@@ -115,11 +115,17 @@ export default function TransactionForm({ open, onClose, editTransaction, custom
       }
 
       const input = {
-        ...data,
-        type: data.type as "income" | "expense",
-        category: data.category,
-        paymentMode: data.paymentMode as "cash" | "upi" | "bank" | "card",
-        receiptUrl: receiptUrl || undefined,
+        date: data.date,
+        type: (data.type === "income" ? "income" : "expense") as "income" | "expense",
+        category: data.category ?? "Other",
+        amount: Number(data.amount) || 0,
+        paymentMode: (data.paymentMode ?? "cash") as "cash" | "upi" | "bank" | "card",
+        description: data.description ?? "",
+        currency: data.currency ?? "INR",
+        isRecurring: data.isRecurring ?? false,
+        recurringFrequency: data.recurringFrequency ?? null,
+        tags: [],
+        receiptUrl: receiptUrl || null,
       };
       if (editTransaction) {
         await update(editTransaction.id, input);

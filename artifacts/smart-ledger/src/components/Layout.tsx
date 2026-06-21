@@ -8,7 +8,7 @@ import { usePin } from "@/context/PinContext";
 import {
   LayoutDashboard, List, BarChart3, LogOut, Menu, X,
   Plus, Sparkles, Landmark, TrendingUp, CreditCard, Settings,
-  Sun, Moon, Lock,
+  Sun, Moon, Lock, Shield,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ const toolsNav = [
   { href: "/networth", label: "Net Worth", icon: Landmark },
   { href: "/investments", label: "Investments", icon: TrendingUp },
   { href: "/emis", label: "EMI & Subs", icon: CreditCard },
+  { href: "/documents", label: "Documents", icon: Shield },
 ];
 
 const bottomMobileNav = [
@@ -168,9 +169,7 @@ export default function Layout({ children, onAddTransaction }: LayoutProps) {
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 bg-emerald-500 rounded-lg">
-                    <BookOpen className="w-4 h-4 text-white" />
-                  </div>
+                  <img src="/logo.png" alt="My Smart Ledger" className="w-7 h-7 rounded-lg object-contain shrink-0" />
                   <span className="font-bold text-sm text-foreground">My Smart Ledger</span>
                 </div>
                 <button onClick={() => setMobileOpen(false)}>

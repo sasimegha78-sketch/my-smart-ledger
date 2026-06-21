@@ -1,0 +1,153 @@
+Fix all current My Smart Ledger problems and add Document Vault.
+
+Current problems:
+1. Expense transaction works, but Income transaction gives Firestore error.
+2. Firebase error says unsupported field value: undefined.
+3. Replit preview sometimes shows sign-in error.
+4. Need to add Document Vault feature for Aadhaar, PAN, education documents, bank files, bills, receipts, and PDFs/images.
+
+PART 1 — Fix Income Transaction Error
+- Check addTransaction and updateTransaction code.
+- Expense works but Income fails, so compare both paths.
+- Make sure Income and Expense both create the same safe transactionData structure.
+- Do not send undefined to Firestore.
+- Use null, empty string, empty array, or default value instead of undefined.
+- Clean transactionData deeply before addDoc/updateDoc.
+
+Use this helper:
+
+const cleanForFirestore = (obj) => {
+  if (Array.isArray(obj)) {
+    return obj.map(cleanForFirestore).filter((v) => v !== undefined);
+  }
+
+  if (obj && typeof obj === "object") {
+    return Object.fromEntries(
+      Object.entries(obj)
+        .filter(([_, v]) => v !== undefined)
+        .map(([k, v]) => [k, cleanForFirestore(v)])
+    );
+  }
+
+  return obj;
+};
+
+Before saving:
+const safeTransactionData = cleanForFirestore(transactionData);
+
+Then save:
+await addDoc(collectionRef, safeTransactionData);
+
+Required safe defaults:
+description: description ?? ""
+currency: currency ?? "INR"
+category: category ?? "Other"
+paymentMode: paymentMode ?? "Cash"
+receiptUrl: receiptUrl ?? null
+fileUrl: fileUrl ?? null
+recurringFrequency: recurringFrequency ?? null
+isRecurring: isRecurring ?? false
+tags: tags ?? []
+type: type === "income" ? "income" : "expense"
+amount: Number(amount) || 0
+
+Add console.log("Saving transaction:", safeTransactionData) before addDoc for debugging.
+
+PART 2 — Fix Sign-in Error
+- Check LoginPage.tsx.
+- Email/password login must use:
+signInWithEmailAndPassword(auth, email.trim(), password)
+- Do not trim or modify password.
+- Signup must only use:
+createUserWithEmailAndPassword(auth, email.trim(), password)
+- Google Sign-In must continue working.
+- Forgot password must continue working.
+- Password eye toggle must not change password state.
+- Add console.error(error.code, error.message) in catch blocks.
+- Show user-friendly error messages:
+auth/invalid-credential → Incorrect email or password.
+auth/user-not-found → No account found with this email.
+auth/wrong-password → Incorrect password.
+auth/too-many-requests → Too many attempts. Please try again later.
+auth/network-request-failed → Check your internet connection.
+auth/email-already-in-use → An account with this email already exists.
+
+PART 3 — Add Document Vault
+Add a new sidebar menu item called "Documents".
+
+Documents page features:
+- Upload document
+- View document list
+- Search documents
+- Filter by category
+- Download document
+- Delete document
+- Empty state
+- Upload progress bar
+- Mobile responsive design
+
+Upload fields:
+- Document name
+- Category dropdown:
+  Aadhaar
+  PAN
+  Education
+  Bank
+  Bills
+  Receipts
+  Other
+- Document type:
+  PDF
+  Image
+  Other
+- Notes
+- File upload
+
+Storage:
+- Use Firebase Storage for file uploads.
+- Store files under:
+users/{userId}/documents/{documentId}/{fileName}
+
+Firestore metadata path:
+users/{userId}/documents/{documentId}
+
+Metadata fields:
+name
+category
+type
+fileUrl
+storagePath
+fileName
+fileSize
+mimeType
+notes
+uploadedAt
+updatedAt
+
+Important:
+- Do not store Aadhaar/PAN numbers as plain text.
+- Do not extract sensitive numbers automatically.
+- Do not make files public.
+- Only the logged-in user can access their own documents.
+- Keep existing app design and features unchanged.
+
+PART 4 — Firebase setup check
+- Make sure Firebase Auth, Firestore, and Storage imports are correct.
+- Make sure auth, db, and storage are initialized only once in src/lib/firebase.ts.
+- If storage is missing, add:
+import { getStorage } from "firebase/storage";
+export const storage = getStorage(app);
+
+PART 5 — Final test
+After changes, test:
+1. Email/password sign-in works.
+2. Google sign-in works.
+3. Expense transaction saves.
+4. Income transaction saves.
+5. No undefined Firestore error.
+6. Document upload works.
+7. Document list displays uploaded files.
+8. Delete document removes Firestore metadata and Storage file.
+9. npm run build passes.
+
+Do not change UI design unnecessarily. Fix bugs first, then add Document Vault.

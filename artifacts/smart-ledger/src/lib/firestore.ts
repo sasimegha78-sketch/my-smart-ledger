@@ -21,10 +21,18 @@ export async function updateUserProfile(userId: string, data: Partial<UserProfil
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
-function removeUndefined(obj: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(
-    Object.entries(obj).filter(([, value]) => value !== undefined)
-  );
+function cleanForFirestore(obj: unknown): unknown {
+  if (Array.isArray(obj)) {
+    return obj.map(cleanForFirestore).filter((v) => v !== undefined);
+  }
+  if (obj && typeof obj === "object") {
+    return Object.fromEntries(
+      Object.entries(obj as Record<string, unknown>)
+        .filter(([, v]) => v !== undefined)
+        .map(([k, v]) => [k, cleanForFirestore(v)])
+    );
+  }
+  return obj;
 }
 
 // ── Transactions ─────────────────────────────────────────────────────────────
@@ -36,30 +44,27 @@ export async function getTransactions(userId: string): Promise<Transaction[]> {
 export async function addTransaction(userId: string, input: TransactionInput): Promise<Transaction> {
   const data = {
     date: input.date,
-    type: input.type,
-    category: input.category,
-    amount: input.amount,
-    paymentMode: input.paymentMode,
-    description: input.description || "",
-    currency: input.currency || "INR",
-    receiptUrl: input.receiptUrl || null,
+    type: input.type === "income" ? "income" : "expense",
+    category: input.category ?? "Other",
+    amount: Number(input.amount) || 0,
+    paymentMode: input.paymentMode ?? "cash",
+    description: input.description ?? "",
+    currency: input.currency ?? "INR",
+    receiptUrl: input.receiptUrl ?? null,
     isRecurring: input.isRecurring ?? false,
-    recurringFrequency: input.recurringFrequency || null,
-    tags: input.tags || null,
+    recurringFrequency: input.recurringFrequency ?? null,
+    tags: input.tags ?? [],
     userId,
     createdAt: new Date().toISOString(),
   };
-  const ref = await addDoc(
-    collection(db, "users", userId, "transactions"),
-    removeUndefined(data as Record<string, unknown>)
-  );
+  console.log("Saving transaction:", data);
+  const safe = cleanForFirestore(data) as Record<string, unknown>;
+  const ref = await addDoc(collection(db, "users", userId, "transactions"), safe);
   return { id: ref.id, ...data } as Transaction;
 }
 export async function updateTransaction(userId: string, txId: string, input: Partial<TransactionInput>) {
-  await updateDoc(
-    doc(db, "users", userId, "transactions", txId),
-    removeUndefined(input as Record<string, unknown>)
-  );
+  const safe = cleanForFirestore(input) as Record<string, unknown>;
+  await updateDoc(doc(db, "users", userId, "transactions", txId), safe);
 }
 export async function deleteTransaction(userId: string, txId: string) {
   await deleteDoc(doc(db, "users", userId, "transactions", txId));
