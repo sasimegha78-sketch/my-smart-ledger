@@ -63,7 +63,22 @@ export async function addTransaction(userId: string, input: TransactionInput): P
   return { id: ref.id, ...data } as Transaction;
 }
 export async function updateTransaction(userId: string, txId: string, input: Partial<TransactionInput>) {
-  const safe = cleanForFirestore(input) as Record<string, unknown>;
+  // Build explicit safe data — same pattern as addTransaction, no undefined reaches Firestore
+  const data: Record<string, unknown> = {
+    date: input.date,
+    type: input.type === "income" ? "income" : "expense",
+    category: input.category ?? "Other",
+    amount: Number(input.amount) || 0,
+    paymentMode: input.paymentMode ?? "upi",
+    description: input.description ?? "",
+    currency: input.currency ?? "INR",
+    isRecurring: input.isRecurring ?? false,
+    recurringFrequency: input.recurringFrequency ?? null,
+    tags: input.tags ?? [],
+    receiptUrl: input.receiptUrl ?? null,
+  };
+  console.log("Updating transaction:", data);
+  const safe = cleanForFirestore(data) as Record<string, unknown>;
   await updateDoc(doc(db, "users", userId, "transactions", txId), safe);
 }
 export async function deleteTransaction(userId: string, txId: string) {
