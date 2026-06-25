@@ -8,7 +8,7 @@ import { usePin } from "@/context/PinContext";
 import {
   LayoutDashboard, List, BarChart3, LogOut, Menu, X,
   Plus, Sparkles, Landmark, TrendingUp, CreditCard, Settings,
-  Sun, Moon, Lock, Shield,
+  Sun, Moon, Lock, Shield, Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ const toolsNav = [
   { href: "/networth", label: "Net Worth", icon: Landmark },
   { href: "/investments", label: "Investments", icon: TrendingUp },
   { href: "/emis", label: "EMI & Subs", icon: CreditCard },
+  { href: "/import", label: "Import", icon: Upload },
   { href: "/documents", label: "Documents", icon: Shield },
 ];
 

@@ -19,6 +19,7 @@ import EMIPage from "@/pages/EMIPage";
 import SettingsPage from "@/pages/SettingsPage";
 import TransactionForm from "@/components/TransactionForm";
 import DocumentsPage from "@/pages/DocumentsPage";
+import ImportPage from "@/pages/ImportPage";
 
 function AppRoutes() {
   const { user, loading } = useAuth();
@@ -50,6 +51,7 @@ function AppRoutes() {
           <Route path="/networth" component={NetWorthPage} />
           <Route path="/investments" component={InvestmentsPage} />
           <Route path="/emis" component={EMIPage} />
+          <Route path="/import" component={ImportPage} />
           <Route path="/documents" component={DocumentsPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route>
